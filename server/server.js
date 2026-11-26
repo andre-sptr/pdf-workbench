@@ -33,6 +33,7 @@ const safeUnlink = async (p) => {
 
 const app = express();
 const port = process.env.PORT || 3001;
+const host = process.env.HOST || '127.0.0.1';
 
 const corsOptions = {
   origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
@@ -1174,8 +1175,8 @@ app.post('/api/organize-pdf', upload.single('file'), async (req, res) => {
   }
 });
 
-app.listen(port, () => {
-  console.log(`🚀 Server PDF Tools berjalan di http://localhost:${port}`);
+app.listen(port, host, () => {
+  console.log(`🚀 Server PDF Tools berjalan di http://${host}:${port}`);
 });
 
 app.use((err, req, res, next) => {
