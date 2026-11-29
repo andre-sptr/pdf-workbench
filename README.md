@@ -65,6 +65,7 @@ Aplikasi web pengolah dokumen PDF yang menyediakan **18 alat dalam 5 kategori** 
 
 ```text
 pdf-workbench/
+├── AGENTS.md                    # Konteks kerja, perintah verifikasi & guardrail VPS
 ├── .env.example                 # Contoh variabel environment frontend
 ├── index.html                   # Entry HTML + inisialisasi font & tema
 ├── package.json                 # Dependensi & skrip frontend
@@ -94,13 +95,19 @@ pdf-workbench/
     │   ├── api.ts               # Klien Axios & helper validasi/unduhan
     │   ├── tools-config.ts      # Metadata 5 kategori & 18 alat PDF
     │   └── utils.ts
-    └── pages/
-        ├── Index.tsx
-        ├── ToolPage.tsx
-        ├── About.tsx
-        ├── FAQ.tsx
-        ├── Contact.tsx
-        └── NotFound.tsx
+    ├── pages/
+    │   ├── Index.tsx
+    │   ├── ToolPage.tsx
+    │   ├── About.tsx
+    │   ├── FAQ.tsx
+    │   ├── Contact.tsx
+    │   └── NotFound.tsx
+    └── test/                    # Pengujian Vitest (api, components, tools-config, usePdfTool)
+        ├── api.test.ts
+        ├── components.test.tsx
+        ├── setup.ts
+        ├── tools-config.test.ts
+        └── usePdfTool.test.ts
 ```
 
 ## Prasyarat Sistem
@@ -139,6 +146,7 @@ cp server/.env.example server/.env
 Isi bawaan `server/.env.example` (tidak membutuhkan API key AI):
 
 ```env
+HOST=127.0.0.1
 PORT=3001
 CORS_ORIGIN=http://localhost:5173
 ```
@@ -155,7 +163,7 @@ npm install
 npm start
 ```
 
-Server akan berjalan pada `http://localhost:3001`.
+Server akan berjalan pada `http://127.0.0.1:3001`.
 
 ### Terminal 2: Jalankan Frontend (Vite)
 
@@ -171,6 +179,7 @@ Aplikasi web dapat diakses melalui `http://localhost:5173`.
 - `npm run build` : Membuat bundle produksi di direktori `dist/`
 - `npm run preview` : Menjalankan pratinjau hasil build produksi
 - `npm run lint` : Memeriksa kode TypeScript/React dengan ESLint
+- `npm test` : Menjalankan pengujian Vitest dalam mode watch
 - `npm run test:run` : Menjalankan pengujian unit Vitest
 
 ## Privasi dan Penanganan File Sementara
