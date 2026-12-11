@@ -9,6 +9,7 @@ import FAQ from './pages/FAQ';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 import ScrollToTop from './components/ScrollToTop';
+import RouteSeo from './components/RouteSeo';
 import ErrorBoundary from './components/ErrorBoundary';
 
 const queryClient = new QueryClient();
@@ -20,6 +21,7 @@ const App = () => (
         <Toaster />
         <BrowserRouter>
           <ScrollToTop />
+          <RouteSeo />
           <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/tool/:toolSlug" element={<ToolPage />} />
