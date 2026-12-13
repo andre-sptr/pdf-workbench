@@ -212,7 +212,7 @@ export function SiteFooter() {
           <span className="font-semibold text-foreground">PDF Tools</span>
           <span>
             <a
-              href="https://andresptr.site"
+              href="https://andresptr.id"
               target="_blank"
               rel="noopener noreferrer"
               className="min-h-[44px] inline-flex items-center text-foreground underline underline-offset-4 hover:text-cobalt transition-colors"

@@ -1,6 +1,6 @@
 import { tools } from '@/lib/tools-config';
 
-export const SITE_URL = 'https://pdf.andresptr.site';
+export const SITE_URL = 'https://pdf.andresptr.id';
 
 export interface RouteSeoData {
   title: string;

@@ -1,6 +1,6 @@
 # PDF Tools (`pdf-workbench`)
 
-> Project instructions for `/opt/apps/pdf-workbench` (`https://pdf.andresptr.site`).
+> Project instructions for `/opt/apps/pdf-workbench` (`https://pdf.andresptr.id`).
 
 ## Overview & Layout
 
