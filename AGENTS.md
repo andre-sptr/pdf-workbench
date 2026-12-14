@@ -9,7 +9,7 @@
 
 ## Runtime & System Dependencies
 
-- **Node.js**: `v26.13.1`
+- **Node.js**: 26.x on the VPS
 - **Host CLI tools required on `PATH` by `server/server.js`**: `gs` (Ghostscript), `libreoffice` / `soffice`, `pdftk`, and `java` (for `tabula-js`).
 
 ## Package Manager
@@ -26,6 +26,7 @@ npm run lint
 npm run test:run
 npm run build
 node --check server/server.js
+npm test --prefix server
 ```
 
 - `npm run lint` runs `eslint --quiet ./src`.

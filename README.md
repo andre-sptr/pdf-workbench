@@ -58,7 +58,7 @@ Aplikasi web pengolah dokumen PDF yang menyediakan **18 alat dalam 5 kategori** 
 
 ### Backend (`server/`)
 - **Server**: Node.js + Express 5 + `cors` + `dotenv`
-- **Upload & File Sementara**: `multer` (batas 50 MB per unggahan, tersimpan di `os.tmpdir()` dan dihapus otomatis setelah respons selesai)
+- **Upload & File Sementara**: `multer` (batas 50 MiB per file, tersimpan di `os.tmpdir()` dan dihapus otomatis setelah respons selesai)
 - **Pemrosesan PDF & Dokumen**: `pdf-lib`, `pdfkit`, `archiver`, `libreoffice-convert`, `xlsx`, `tabula-js`, `tesseract.js`
 
 ## Struktur Direktori
@@ -184,4 +184,6 @@ Aplikasi web dapat diakses melalui `http://localhost:5173`.
 
 ## Privasi dan Penanganan File Sementara
 
-Semua file yang diunggah ke backend disimpan sementara di direktori temporer sistem operasi (`os.tmpdir()`) menggunakan nama acak dan dibersihkan otomatis melalui helper `safeUnlink` ketika respons selesai dikirim atau koneksi ditutup.
+Backend menyimpan unggahan di `os.tmpdir()` dengan awalan acak pada nama file. Saat respons selesai atau koneksi ditutup, server menjalankan `safeUnlink` untuk membersihkan unggahan, termasuk saat validasi gagal. Penghapusan dapat gagal jika proses berhenti mendadak atau sistem berkas mengalami gangguan.
+
+Jalankan `npm test --prefix server` dari root repo untuk memeriksa pembersihan unggahan yang ditolak pada fitur Gabungkan PDF dan Atur Halaman PDF. Tes memakai direktori sementara terpisah dan server loopback dengan port otomatis.

@@ -14,8 +14,6 @@ const { spawn } = require('child_process');
 const crypto = require('crypto');
 const libre = require('libreoffice-convert');
 const Tesseract = require('tesseract.js');
-require('dotenv').config({ path: path.join(__dirname, '.env') });
-require('dotenv').config();
 const normalizePath = (p) => p.replace(/\\/g, '/');
 const safeUnlink = async (p) => {
   if (!p) return;
@@ -31,9 +29,12 @@ const safeUnlink = async (p) => {
   }
 };
 
+if (require.main === module) {
+  require('dotenv').config({ path: path.join(__dirname, '.env') });
+  require('dotenv').config();
+}
+
 const app = express();
-const port = process.env.PORT || 3001;
-const host = process.env.HOST || '127.0.0.1';
 
 const corsOptions = {
   origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
@@ -60,16 +61,16 @@ const upload = multer({
 app.post('/api/merge-pdf', upload.array('files'), async (req, res) => {
   console.log('Menerima permintaan untuk menggabungkan PDF...');
 
-  if (!req.files || req.files.length < 2) {
-    return res.status(400).send('Harap unggah minimal 2 file PDF.');
-  }
-
   const cleanup = () => {
-    req.files.forEach(file => safeUnlink(file.path));
+    req.files?.forEach(file => safeUnlink(file.path));
   };
 
   res.on('finish', cleanup);
   res.on('close', cleanup);
+
+  if (!req.files || req.files.length < 2) {
+    return res.status(400).send('Harap unggah minimal 2 file PDF.');
+  }
 
   try {
     const mergedPdf = await PDFDocument.create();
@@ -1142,15 +1143,15 @@ app.post('/api/organize-pdf', upload.single('file'), async (req, res) => {
     return res.status(400).send('Harap unggah 1 file PDF.');
   }
 
-  if (!req.body.pageOrder) {
-    return res.status(400).send('Urutan halaman (pageOrder) tidak ditemukan.');
-  }
-
   const cleanup = () => {
     safeUnlink(req.file.path);
   };
   res.on('finish', cleanup);
   res.on('close', cleanup);
+
+  if (!req.body.pageOrder) {
+    return res.status(400).send('Urutan halaman (pageOrder) tidak ditemukan.');
+  }
 
   try {
     const pageOrder = JSON.parse(req.body.pageOrder);
@@ -1175,13 +1176,19 @@ app.post('/api/organize-pdf', upload.single('file'), async (req, res) => {
   }
 });
 
-app.listen(port, host, () => {
-  console.log(`🚀 Server PDF Tools berjalan di http://${host}:${port}`);
-});
-
 app.use((err, req, res, next) => {
   console.error('Unhandled Error:', err);
   if (!res.headersSent) {
     res.status(500).send('Terjadi kesalahan sistem internal.');
   }
 });
+
+module.exports = app;
+
+if (require.main === module) {
+  const port = process.env.PORT || 3001;
+  const host = process.env.HOST || '127.0.0.1';
+  app.listen(port, host, () => {
+    console.log(`🚀 Server PDF Tools berjalan di http://${host}:${port}`);
+  });
+}
