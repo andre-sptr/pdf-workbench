@@ -32,7 +32,7 @@ npm test --prefix server
 - `npm run lint` runs `eslint --quiet ./src`.
 - `npm run test:run` runs `vitest run`.
 - `npm run build` runs `vite build` into `dist/`; confirm `dist/index.html` exists after building.
-- **Note on `tsc`**: Do not run `tsc -p tsconfig.app.json --noEmit` directly under TypeScript 5.5, because `tsconfig.app.json` contains `"ignoreDeprecations": "6.0"`, which fails with `TS5103`.
+- **Note on `tsc`**: Do not run `tsc -p tsconfig.app.json --noEmit` directly under the locked TypeScript 5.9.3, because `tsconfig.app.json` contains `"ignoreDeprecations": "6.0"`, which fails with `TS5103`. For a read-only check, use `./node_modules/.bin/tsc -p tsconfig.app.json --noEmit --ignoreDeprecations 5.0`. If Vite cannot open protected environment files, run Vitest in a clean checkout with the example configuration.
 
 ## Production Deployment & Guardrails
 

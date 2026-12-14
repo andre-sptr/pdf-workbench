@@ -71,11 +71,14 @@ pdf-workbench/
 ├── package.json                 # Dependensi & skrip frontend
 ├── vite.config.ts               # Konfigurasi Vite & Vitest
 ├── public/
-│   └── favicon.ico
+│   ├── favicon.ico
+│   ├── robots.txt
+│   └── sitemap.xml
 ├── server/
 │   ├── .env.example             # Contoh variabel environment backend (tanpa AI API key)
 │   ├── package.json             # Dependensi backend Express
-│   └── server.js                # Seluruh endpoint REST pemrosesan PDF
+│   ├── server.js                # Seluruh endpoint REST pemrosesan PDF
+│   └── uploads.test.js          # Pembersihan unggahan yang ditolak
 └── src/
     ├── App.tsx                  # Routing utama & provider aplikasi
     ├── main.tsx                 # Entry point React
@@ -86,6 +89,7 @@ pdf-workbench/
     │   ├── Dropzone.tsx
     │   ├── ErrorBoundary.tsx
     │   ├── Header.tsx           # Navigasi header & footer
+    │   ├── RouteSeo.tsx         # Metadata dan URL canonical saat rute berubah
     │   ├── ScrollToTop.tsx
     │   └── ToolCard.tsx
     ├── hooks/
@@ -93,6 +97,7 @@ pdf-workbench/
     │   └── usePdfTool.ts
     ├── lib/
     │   ├── api.ts               # Klien Axios & helper validasi/unduhan
+    │   ├── route-seo.ts         # Metadata SEO per rute
     │   ├── tools-config.ts      # Metadata 5 kategori & 18 alat PDF
     │   └── utils.ts
     ├── pages/
@@ -102,9 +107,10 @@ pdf-workbench/
     │   ├── FAQ.tsx
     │   ├── Contact.tsx
     │   └── NotFound.tsx
-    └── test/                    # Pengujian Vitest (api, components, tools-config, usePdfTool)
+    └── test/                    # Pengujian Vitest
         ├── api.test.ts
         ├── components.test.tsx
+        ├── route-seo.test.tsx
         ├── setup.ts
         ├── tools-config.test.ts
         └── usePdfTool.test.ts
@@ -112,7 +118,7 @@ pdf-workbench/
 
 ## Prasyarat Sistem
 
-Selain Node.js (disarankan v20 atau lebih baru), beberapa endpoint backend membutuhkan utilitas baris perintah berikut agar tersedia di sistem `PATH`:
+Selain Node.js (VPS memakai versi 26), beberapa endpoint backend membutuhkan utilitas baris perintah berikut agar tersedia di sistem `PATH`:
 
 1. **Ghostscript** (`gswin64c` di Windows, `gs` di Linux/macOS): digunakan oleh **Kompres PDF**, **Konversi ke PDF/A**, **PDF ke Gambar**, **Buka Kunci PDF**, dan **OCR PDF**.
 2. **LibreOffice** (`soffice` di Windows, `libreoffice` di Linux/macOS): digunakan oleh **Word/Excel/PowerPoint ke PDF**, **PDF ke Word**, dan **PDF ke PowerPoint**.
@@ -153,13 +159,13 @@ CORS_ORIGIN=http://localhost:5173
 
 ## Cara Menjalankan di Lokal
 
-Buka dua terminal terpisah dari direktori root proyek.
+Buka dua terminal terpisah dari direktori root proyek. Gunakan npm sesuai `package-lock.json` dan `server/package-lock.json`. Deklarasi `packageManager` di root masih menyebut pnpm.
 
 ### Terminal 1: Jalankan Backend Server
 
 ```bash
 cd server
-npm install
+npm ci
 npm start
 ```
 
@@ -168,7 +174,7 @@ Server akan berjalan pada `http://127.0.0.1:3001`.
 ### Terminal 2: Jalankan Frontend (Vite)
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -181,6 +187,12 @@ Aplikasi web dapat diakses melalui `http://localhost:5173`.
 - `npm run lint` : Memeriksa kode TypeScript/React dengan ESLint
 - `npm test` : Menjalankan pengujian Vitest dalam mode watch
 - `npm run test:run` : Menjalankan pengujian unit Vitest
+
+## Produksi di VPS
+
+OpenResty melayani `https://pdf.andresptr.id` dari `/opt/1panel/apps/openresty/openresty/www/sites/pdf.andresptr.site/index`. Hasil `npm run build` di `dist/` hanya mencakup frontend.
+
+Untuk `/api/`, OpenResty meneruskan permintaan ke `127.0.0.1:3001`. PM2 menjalankan `pdf-workbench-api` dari direktori `server/` di sebelah `index/` pada situs 1Panel. Saat mengubah backend, periksa salinan yang dijalankan PM2 secara terpisah, pertahankan konfigurasi produksi, dan minta konfirmasi sebelum restart. Lihat [panduan verifikasi](AGENTS.md).
 
 ## Privasi dan Penanganan File Sementara
 
