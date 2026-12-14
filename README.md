@@ -159,7 +159,7 @@ CORS_ORIGIN=http://localhost:5173
 
 ## Cara Menjalankan di Lokal
 
-Buka dua terminal terpisah dari direktori root proyek. Gunakan npm sesuai `package-lock.json` dan `server/package-lock.json`. Deklarasi `packageManager` di root masih menyebut pnpm.
+Buka dua terminal terpisah dari direktori root proyek. Gunakan npm sesuai `package-lock.json` dan `server/package-lock.json`.
 
 ### Terminal 1: Jalankan Backend Server
 
